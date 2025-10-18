@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truth Guard - AI Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Truth Guard</h1>
+            </div>
+            <p class="tagline">AI-Powered Real-Time Fake News Detection</p>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="text">
+                <i class="fas fa-keyboard"></i> Text Detection
+            </button>
+            <button class="tab-btn" data-tab="news">
+                <i class="fas fa-newspaper"></i> News Search
+            </button>
+            <button class="tab-btn" data-tab="image">
+                <i class="fas fa-image"></i> Image Analysis
+            </button>
+            <button class="tab-btn" data-tab="audio">
+                <i class="fas fa-microphone"></i> Audio Analysis
+            </button>
+            <button class="tab-btn" data-tab="live">
+                <i class="fas fa-microphone-alt"></i> Live Speech
+            </button>
+        </nav>
+
+        <main>
+            <!-- Text Detection Tab -->
+            <div class="tab-content active" id="text-tab">
+                <div class="input-section">
+                    <h2><i class="fas fa-search"></i> Fake News Detection</h2>
+                    <textarea id="news-text" placeholder="Enter news text to analyze..." rows="6"></textarea>
+                    <button id="detect-btn" class="btn primary">
+                        <i class="fas fa-shield-alt"></i> Detect Fake News
+                    </button>
+                </div>
+            </div>
+
+            <!-- News Search Tab -->
+            <div class="tab-content" id="news-tab">
+                <div class="input-section">
+                    <h2><i class="fas fa-newspaper"></i> Real-Time News Search</h2>
+                    <input type="text" id="news-topic" placeholder="Enter topic to search latest news...">
+                    <button id="search-btn" class="btn primary">
+                        <i class="fas fa-search"></i> Search News
+                    </button>
+                </div>
+            </div>
+
+            <!-- Image Analysis Tab -->
+            <div class="tab-content" id="image-tab">
+                <div class="input-section">
+                    <h2><i class="fas fa-image"></i> Image Text Analysis</h2>
+                    <div class="file-upload">
+                        <input type="file" id="image-file" accept="image/*" hidden>
+                        <label for="image-file" class="upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Click to upload image</span>
+                        </label>
+                        <div id="image-preview"></div>
+                    </div>
+                    <button id="analyze-image-btn" class="btn primary" disabled>
+                        <i class="fas fa-eye"></i> Analyze Image
+                    </button>
+                </div>
+            </div>
+
+            <!-- Audio Analysis Tab -->
+            <div class="tab-content" id="audio-tab">
+                <div class="input-section">
+                    <h2><i class="fas fa-microphone"></i> Audio Speech Analysis</h2>
+                    <div class="file-upload">
+                        <input type="file" id="audio-file" accept="audio/*" hidden>
+                        <label for="audio-file" class="upload-label">
+                            <i class="fas fa-music"></i>
+                            <span>Click to upload audio</span>
+                        </label>
+                        <div id="audio-preview"></div>
+                    </div>
+                    <button id="analyze-audio-btn" class="btn primary" disabled>
+                        <i class="fas fa-headphones"></i> Analyze Audio
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Speech Tab -->
+            <div class="tab-content" id="live-tab">
+                <div class="input-section">
+                    <h2><i class="fas fa-microphone-alt"></i> Real-Time Speech Detection</h2>
+                    <div class="speech-controls">
+                        <button id="start-recording" class="btn primary">
+                            <i class="fas fa-play"></i> Start Recording
+                        </button>
+                        <button id="stop-recording" class="btn secondary" disabled>
+                            <i class="fas fa-stop"></i> Stop Recording
+                        </button>
+                        <div class="recording-status" id="recording-status" style="display: none;">
+                            <div class="pulse-dot"></div>
+                            <span>Recording... Speak now</span>
+                        </div>
+                    </div>
+                    <div class="live-transcript" id="live-transcript" style="display: none;">
+                        <h4>Live Transcript:</h4>
+                        <div id="transcript-text"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section" id="results" style="display: none;">
+                <h3><i class="fas fa-chart-line"></i> Analysis Results</h3>
+                <div class="result-card">
+                    <div id="extracted-content" style="display: none;">
+                        <h4>Extracted Content:</h4>
+                        <p id="extracted-text"></p>
+                    </div>
+                    <div class="result-content">
+                        <div id="result-text"></div>
+                        <div class="audio-player" id="audio-player" style="display: none;">
+                            <audio controls id="result-audio">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing with AI...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Truth Guard. Powered by AI for a more informed world.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

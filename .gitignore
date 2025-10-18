@@ -1,0 +1,38 @@
+# Virtual environments
+my_virtual_tool/
+venv/
+env/
+.venv/
+
+# Environment variables
+.env
+
+# Temporary files
+*.mp3
+*.wav
+*.webm
+uploads/
+__pycache__/
+*.pyc
+*.pyo
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Git
+.git/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
